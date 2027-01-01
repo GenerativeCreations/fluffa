@@ -1,0 +1,124 @@
+# Website and game socket on one address. Every other database route is absent:
+# no SQL, publishing, identity management or HTTP reducers are reachable.
+user www-data;
+worker_processes 2;
+pid @WORK@/nginx.pid;
+error_log /dev/stderr crit;
+events { worker_connections 1024; }
+http {
+    include /etc/nginx/mime.types;
+    types { model/gltf-binary glb; application/manifest+json webmanifest; }
+    default_type application/octet-stream;
+    # No query strings or credentials in the access log.
+    log_format fluffa '$request_method $uri $status $request_time';
+    access_log off;
+    server_tokens off;
+    sendfile on;
+    gzip on;
+    gzip_vary on;
+    gzip_proxied any;
+    gzip_min_length 1024;
+    gzip_types text/css application/javascript text/javascript application/json image/svg+xml model/gltf-binary application/manifest+json;
+    client_max_body_size 8k;
+    client_body_timeout 10s;
+    client_header_timeout 10s;
+    limit_req_status 429;
+    limit_conn_status 429;
+    # Railway's edge writes X-Real-IP itself, so it names the visitor. One IPv6
+    # home owns a whole /64 and is counted once. Without the header, the peer is.
+    map $http_x_real_ip $fluffa_visitor {
+        "" $remote_addr;
+        "~*^(?<v6_short>[0-9a-f]+(:[0-9a-f]+){0,2})::" $v6_short;
+        "~*^(?<v6_zero>[0-9a-f]+(:[0-9a-f]+){2}):0+:" $v6_zero;
+        "~*^(?<v6_net>[0-9a-f]+(:[0-9a-f]+){3}):" $v6_net;
+        default $http_x_real_ip;
+    }
+    # Each visitor has a share of the whole, so one person cannot use it all up.
+    limit_req_zone $fluffa_visitor zone=fluffa_visitor_handshakes:2m rate=2r/s;
+    # A returning player trades a token first; that must not cost a connection.
+    limit_req_zone $fluffa_visitor zone=fluffa_visitor_tokens:2m rate=2r/s;
+    limit_conn_zone $fluffa_visitor zone=fluffa_visitor_sockets:2m;
+    limit_req_zone $server_name zone=fluffa_handshakes:1m rate=8r/s;
+    limit_conn_zone $server_name zone=fluffa_sockets:1m;
+    # A location with its own add_header drops every header set above it, so the
+    # one value that differs by address is chosen here and no location adds any.
+    map $uri $fluffa_cache {
+        default no-cache;
+        /livez "";
+        /v1/identity/websocket-token no-store;
+        ~^/_next/static/ "public, max-age=31536000, immutable";
+    }
+    map $http_origin $fluffa_origin_allowed {
+        default 0;
+        "https://@HOST@" 1;
+    }
+    # The game only answers its own address, so pages asked for under the host's
+    # address or www are sent on, invitations included. Health checks are not.
+    map $host $fluffa_moved {
+        default 0;
+        "@HOST@" 0;
+        "www.@HOST@" 1;
+        ~*\.up\.railway\.app$ 1;
+    }
+    map $http_upgrade $fluffa_upgrade {
+        default "";
+        ~*^websocket$ websocket;
+    }
+    server {
+        listen @PORT@ default_server;
+        server_name _;
+        root @WEB@;
+        add_header X-Content-Type-Options nosniff always;
+        add_header Referrer-Policy no-referrer always;
+        add_header X-Frame-Options DENY always;
+        add_header Strict-Transport-Security "max-age=15552000" always;
+        add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()" always;
+        # The exported pages start themselves with inline scripts, and the
+        # SpacetimeDB client writes its decoders as code when it connects, so the
+        # game needs both 'unsafe' words. Scripts from elsewhere stay refused, and
+        # the page may only talk to this address.
+        add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob: data: wss://@HOST@; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'" always;
+        add_header Cache-Control $fluffa_cache;
+
+        # Opens only after the database and module are ready.
+        location = /livez { default_type text/plain; return 200 'alive\n'; }
+
+        location = /v1/identity/websocket-token {
+            access_log /dev/stdout fluffa;
+            if ($fluffa_origin_allowed = 0) { return 403; }
+            if ($request_method != POST) { return 405; }
+            limit_req zone=fluffa_visitor_tokens burst=16 nodelay;
+            limit_req zone=fluffa_handshakes burst=32 nodelay;
+            proxy_http_version 1.1;
+            proxy_set_header Connection '';
+            proxy_set_header Host 127.0.0.1;
+            proxy_set_header Cookie '';
+            proxy_pass http://127.0.0.1:@DB_PORT@;
+        }
+        location = /v1/database/fluffa/subscribe {
+            access_log /dev/stdout fluffa;
+            if ($fluffa_origin_allowed = 0) { return 403; }
+            if ($request_method != GET) { return 405; }
+            if ($fluffa_upgrade = '') { return 426; }
+            limit_req zone=fluffa_visitor_handshakes burst=16 nodelay;
+            limit_req zone=fluffa_handshakes burst=32 nodelay;
+            limit_conn fluffa_visitor_sockets 16;
+            limit_conn fluffa_sockets 64;
+            proxy_http_version 1.1;
+            proxy_set_header Upgrade $fluffa_upgrade;
+            proxy_set_header Connection upgrade;
+            proxy_set_header Host 127.0.0.1;
+            proxy_set_header Cookie '';
+            proxy_buffering off;
+            proxy_read_timeout 75s;
+            proxy_send_timeout 75s;
+            proxy_pass http://127.0.0.1:@DB_PORT@;
+        }
+        location /v1/ { return 404; }
+        location /_next/static/ { try_files $uri =404; }
+        location / {
+            if ($fluffa_moved) { return 302 https://@HOST@$request_uri; }
+            try_files $uri $uri.html $uri/index.html =404;
+        }
+    }
+}

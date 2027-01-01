@@ -1,0 +1,481 @@
+{
+  "animalKeys": [
+    "jaguar",
+    "toucan",
+    "capybara",
+    "sloth",
+    "macaw",
+    "puma",
+    "rhea",
+    "viscacha",
+    "guanaco",
+    "hornero",
+    "rooster",
+    "fox",
+    "hare",
+    "boar",
+    "stag",
+    "eagle",
+    "badger",
+    "hedgehog",
+    "bull",
+    "lynx",
+    "ibex",
+    "wolf",
+    "deer",
+    "lion",
+    "stork",
+    "cow",
+    "owl",
+    "bison",
+    "grizzly",
+    "raccoon",
+    "alligator",
+    "axolotl",
+    "coati",
+    "xolo",
+    "tanuki",
+    "snowmonkey",
+    "crane",
+    "shiba",
+    "koi",
+    "tiger",
+    "magpie",
+    "bear",
+    "elephant",
+    "gorilla",
+    "parrot",
+    "pangolin",
+    "antelope",
+    "hippo",
+    "gazelle",
+    "hyena",
+    "marten",
+    "armadillo",
+    "condor",
+    "frog",
+    "beaver",
+    "moose",
+    "goose",
+    "loon",
+    "camel",
+    "fennec",
+    "panther",
+    "bulldog",
+    "kangaroo",
+    "koala",
+    "emu",
+    "platypus",
+    "wombat"
+  ],
+  "countries": [
+    {
+      "flag": "🇧🇷",
+      "name": "Brazil",
+      "kit": {
+        "jersey": "#f7d116",
+        "shorts": "#1f3f93",
+        "sock": "#f7d116",
+        "accent": "#2e8b43"
+      },
+      "lineup": [
+        "jaguar",
+        "toucan",
+        "capybara",
+        "sloth",
+        "macaw"
+      ]
+    },
+    {
+      "flag": "🇦🇷",
+      "name": "Argentina",
+      "kit": {
+        "jersey": "#6cb4e4",
+        "shorts": "#0a2a5e",
+        "sock": "#6cb4e4",
+        "accent": "#ffffff"
+      },
+      "lineup": [
+        "puma",
+        "rhea",
+        "viscacha",
+        "guanaco",
+        "hornero"
+      ]
+    },
+    {
+      "flag": "🇫🇷",
+      "name": "France",
+      "kit": {
+        "jersey": "#1e3a8a",
+        "shorts": "#ffffff",
+        "sock": "#c1121f",
+        "accent": "#ffffff"
+      },
+      "lineup": [
+        "rooster",
+        "fox",
+        "hare",
+        "boar",
+        "stag"
+      ]
+    },
+    {
+      "flag": "🇩🇪",
+      "name": "Germany",
+      "kit": {
+        "jersey": "#ffffff",
+        "shorts": "#111111",
+        "sock": "#111111",
+        "accent": "#c8a24a"
+      },
+      "lineup": [
+        "eagle",
+        "boar",
+        "badger",
+        "stag",
+        "hedgehog"
+      ]
+    },
+    {
+      "flag": "🇪🇸",
+      "name": "Spain",
+      "kit": {
+        "jersey": "#c60b1e",
+        "shorts": "#1f3f93",
+        "sock": "#c60b1e",
+        "accent": "#f7d116"
+      },
+      "lineup": [
+        "bull",
+        "lynx",
+        "eagle",
+        "ibex",
+        "hare"
+      ]
+    },
+    {
+      "flag": "🇮🇹",
+      "name": "Italy",
+      "kit": {
+        "jersey": "#0d3b8f",
+        "shorts": "#ffffff",
+        "sock": "#0d3b8f",
+        "accent": "#ffffff"
+      },
+      "lineup": [
+        "wolf",
+        "eagle",
+        "boar",
+        "deer",
+        "hare"
+      ]
+    },
+    {
+      "flag": "🇵🇹",
+      "name": "Portugal",
+      "kit": {
+        "jersey": "#c8102e",
+        "shorts": "#006233",
+        "sock": "#c8102e",
+        "accent": "#f7d116"
+      },
+      "lineup": [
+        "rooster",
+        "wolf",
+        "lynx",
+        "boar",
+        "eagle"
+      ]
+    },
+    {
+      "flag": "🇳🇱",
+      "name": "Netherlands",
+      "kit": {
+        "jersey": "#ec6a1e",
+        "shorts": "#ffffff",
+        "sock": "#ec6a1e",
+        "accent": "#1f3f93"
+      },
+      "lineup": [
+        "lion",
+        "hare",
+        "fox",
+        "stork",
+        "cow"
+      ]
+    },
+    {
+      "flag": "🇧🇪",
+      "name": "Belgium",
+      "kit": {
+        "jersey": "#c8102e",
+        "shorts": "#111111",
+        "sock": "#f7d116",
+        "accent": "#f7d116"
+      },
+      "lineup": [
+        "lion",
+        "fox",
+        "boar",
+        "hare",
+        "owl"
+      ]
+    },
+    {
+      "flag": "🇺🇸",
+      "name": "USA",
+      "kit": {
+        "jersey": "#0a2a5e",
+        "shorts": "#ffffff",
+        "sock": "#c1121f",
+        "accent": "#ffffff"
+      },
+      "lineup": [
+        "eagle",
+        "bison",
+        "grizzly",
+        "raccoon",
+        "alligator"
+      ]
+    },
+    {
+      "flag": "🇲🇽",
+      "name": "Mexico",
+      "kit": {
+        "jersey": "#006847",
+        "shorts": "#ffffff",
+        "sock": "#c8102e",
+        "accent": "#ffffff"
+      },
+      "lineup": [
+        "jaguar",
+        "eagle",
+        "axolotl",
+        "coati",
+        "xolo"
+      ]
+    },
+    {
+      "flag": "🇯🇵",
+      "name": "Japan",
+      "kit": {
+        "jersey": "#0a2a8e",
+        "shorts": "#ffffff",
+        "sock": "#0a2a8e",
+        "accent": "#c8102e"
+      },
+      "lineup": [
+        "tanuki",
+        "snowmonkey",
+        "crane",
+        "shiba",
+        "koi"
+      ]
+    },
+    {
+      "flag": "🇰🇷",
+      "name": "South Korea",
+      "kit": {
+        "jersey": "#c8102e",
+        "shorts": "#0a2a5e",
+        "sock": "#c8102e",
+        "accent": "#ffffff"
+      },
+      "lineup": [
+        "tiger",
+        "magpie",
+        "crane",
+        "bear",
+        "deer"
+      ]
+    },
+    {
+      "flag": "🇳🇬",
+      "name": "Nigeria",
+      "kit": {
+        "jersey": "#2e8b43",
+        "shorts": "#ffffff",
+        "sock": "#2e8b43",
+        "accent": "#ffffff"
+      },
+      "lineup": [
+        "lion",
+        "elephant",
+        "gorilla",
+        "parrot",
+        "pangolin"
+      ]
+    },
+    {
+      "flag": "🇬🇭",
+      "name": "Ghana",
+      "kit": {
+        "jersey": "#ffffff",
+        "shorts": "#c8102e",
+        "sock": "#006233",
+        "accent": "#f7d116"
+      },
+      "lineup": [
+        "lion",
+        "elephant",
+        "eagle",
+        "antelope",
+        "hippo"
+      ]
+    },
+    {
+      "flag": "🇸🇳",
+      "name": "Senegal",
+      "kit": {
+        "jersey": "#2e8b43",
+        "shorts": "#c8102e",
+        "sock": "#f7d116",
+        "accent": "#f7d116"
+      },
+      "lineup": [
+        "lion",
+        "parrot",
+        "gazelle",
+        "hyena",
+        "hippo"
+      ]
+    },
+    {
+      "flag": "🇭🇷",
+      "name": "Croatia",
+      "kit": {
+        "jersey": "#c8102e",
+        "shorts": "#1f3f93",
+        "sock": "#ffffff",
+        "accent": "#ffffff"
+      },
+      "lineup": [
+        "marten",
+        "bear",
+        "wolf",
+        "lynx",
+        "deer"
+      ]
+    },
+    {
+      "flag": "🇺🇾",
+      "name": "Uruguay",
+      "kit": {
+        "jersey": "#6cb4e4",
+        "shorts": "#111111",
+        "sock": "#6cb4e4",
+        "accent": "#f7d116"
+      },
+      "lineup": [
+        "rhea",
+        "capybara",
+        "puma",
+        "armadillo",
+        "fox"
+      ]
+    },
+    {
+      "flag": "🇨🇴",
+      "name": "Colombia",
+      "kit": {
+        "jersey": "#f7d116",
+        "shorts": "#1f3f93",
+        "sock": "#c8102e",
+        "accent": "#1f3f93"
+      },
+      "lineup": [
+        "condor",
+        "jaguar",
+        "toucan",
+        "capybara",
+        "frog"
+      ]
+    },
+    {
+      "flag": "🇨🇦",
+      "name": "Canada",
+      "kit": {
+        "jersey": "#c8102e",
+        "shorts": "#ffffff",
+        "sock": "#c8102e",
+        "accent": "#ffffff"
+      },
+      "lineup": [
+        "beaver",
+        "moose",
+        "goose",
+        "grizzly",
+        "loon"
+      ]
+    },
+    {
+      "flag": "🇦🇺",
+      "name": "Australia",
+      "kit": {
+        "jersey": "#f7d116",
+        "shorts": "#006233",
+        "sock": "#006233",
+        "accent": "#006233"
+      },
+      "lineup": [
+        "kangaroo",
+        "koala",
+        "emu",
+        "platypus",
+        "wombat"
+      ]
+    },
+    {
+      "flag": "🇲🇦",
+      "name": "Morocco",
+      "kit": {
+        "jersey": "#c1121f",
+        "shorts": "#006233",
+        "sock": "#c1121f",
+        "accent": "#006233"
+      },
+      "lineup": [
+        "lion",
+        "camel",
+        "fennec",
+        "eagle",
+        "gazelle"
+      ]
+    },
+    {
+      "flag": "🇨🇲",
+      "name": "Cameroon",
+      "kit": {
+        "jersey": "#006233",
+        "shorts": "#c8102e",
+        "sock": "#f7d116",
+        "accent": "#f7d116"
+      },
+      "lineup": [
+        "lion",
+        "elephant",
+        "gorilla",
+        "panther",
+        "parrot"
+      ]
+    },
+    {
+      "flag": "🇬🇧",
+      "name": "UK",
+      "kit": {
+        "jersey": "#ffffff",
+        "shorts": "#1e3a8a",
+        "sock": "#c1121f",
+        "accent": "#1e3a8a"
+      },
+      "lineup": [
+        "lion",
+        "bulldog",
+        "fox",
+        "owl",
+        "hedgehog"
+      ]
+    }
+  ]
+}

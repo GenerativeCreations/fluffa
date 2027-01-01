@@ -1,0 +1,63 @@
+{
+  "generator": "Blender 5.1.2",
+  "forward": "+X",
+  "up": "+Y",
+  "triangles": 9136,
+  "vertices_before_export_seam_splits": 4710,
+  "rigid_meshes": 14,
+  "material_primitive_upper_bound": 32,
+  "dimensions_game_xyz": [
+    1.5656206011772156,
+    2.839999943971634,
+    1.6799999475479126
+  ],
+  "bounds_game_min": [
+    -0.5050001740455627,
+    -2.9802322387695312e-08,
+    -0.8399999737739563
+  ],
+  "bounds_game_max": [
+    1.0606204271316528,
+    2.8399999141693115,
+    0.8399999737739563
+  ],
+  "nodes": [
+    "CapybaraRoot",
+    "Rig",
+    "Upper",
+    "Head",
+    "EarL",
+    "EyeL",
+    "PupilL",
+    "BrowL",
+    "EarR",
+    "EyeR",
+    "PupilR",
+    "BrowR",
+    "ArmL",
+    "LegL",
+    "ArmR",
+    "LegR",
+    "Tail"
+  ],
+  "materials": [
+    "Fur",
+    "Muzzle",
+    "InnerEar",
+    "Nostril",
+    "EyeWhite",
+    "EyeDark",
+    "EyeHighlight",
+    "KitJersey",
+    "KitAccent",
+    "KitShorts",
+    "KitSocks",
+    "Cleats",
+    "CleatDetail"
+  ],
+  "notes": [
+    "No armature or baked clips: animate named rigid pivots.",
+    "Capybara has no visible tail; Tail node is intentionally empty.",
+    "Hero proof only: in-game loading, kit remapping and 22-player performance are separate acceptance checks."
+  ]
+}

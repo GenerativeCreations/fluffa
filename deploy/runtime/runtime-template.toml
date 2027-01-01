@@ -1,0 +1,14 @@
+# Initial nonsecret staging candidate. Persisted config is never overwritten.
+# Remove debug/trace request logging; token privacy still requires live review.
+# PG/PostgreSQL directives are forbidden by boot validation. The pinned runtime
+# enables PG only with --pg-port; the fixed entrypoint never passes that flag.
+[logs]
+directives = ["warn", "spacetimedb_durability=info"]
+
+# Closing a log segment is what makes the database snapshot and compress. At the
+# engine's 1 GB it never happened before the volume filled; see deploy/single/history.py.
+[commitlog]
+max-segment-size = 33554432
+
+# Instance-pool settings retain the pinned engine defaults.
+# This is not a measured production capacity or memory policy.

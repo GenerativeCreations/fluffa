@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "legacy": { "length": 160, "width": 100 },
+  "formats": [
+    { "teamSize": 5, "length": 108, "width": 68 },
+    { "teamSize": 7, "length": 128, "width": 80 },
+    { "teamSize": 11, "length": 160, "width": 100 }
+  ]
+}

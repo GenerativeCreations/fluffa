@@ -1,0 +1,13 @@
+**
+!deploy/
+!deploy/runtime/
+!deploy/runtime/Dockerfile
+!deploy/runtime/entrypoint.sh
+!deploy/runtime/runtime-template.toml
+!deploy/runtime/snapshot.sources
+!deploy/runtime/verify-inputs.py
+!deploy/runtime/openssl-input.py
+!deploy/runtime/manifest.json
+!deploy/runtime/linux-inputs.json
+!deploy/runtime/spacetimedb-2.6.0-fluffa.patch
+!deploy/runtime/LICENSE.spacetimedb.txt

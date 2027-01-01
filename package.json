@@ -1,0 +1,22 @@
+{
+  "name": "fluffa",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Fluffa \u2014 3D isometric animal soccer (Next.js + R3F + SpacetimeDB).",
+  "scripts": {
+    "test": "bun test",
+    "registry:generate": "bun scripts/generate-registry.ts",
+    "registry:check": "bun scripts/generate-registry.ts --check",
+    "dev": "cd client && bun run dev",
+    "build": "cd client && bun run build",
+    "lint": "cd client && bun run lint",
+    "stdb:start": "spacetime start",
+    "stdb:publish": "cd server && spacetime publish fluffa --server local --yes",
+    "stdb:publish:clean": "cd server && spacetime publish fluffa --server local --delete-data --yes",
+    "stdb:generate": "cd server && spacetime generate --lang typescript --out-dir ../client/src/module_bindings --module-path .",
+    "stdb:logs": "spacetime logs fluffa --server local -f",
+    "stdb:sql": "spacetime sql fluffa --server local",
+    "geometry:generate": "bun scripts/generate-pitch-geometry.ts",
+    "geometry:check": "bun scripts/generate-pitch-geometry.ts --check"
+  }
+}

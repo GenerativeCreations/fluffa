@@ -1,0 +1,18 @@
+[package]
+name = "fluffa_rollout"
+version = "0.1.0"
+edition = "2024"
+
+# This manifest is the deliberate production rollout switch. The ordinary
+# server/Cargo.toml has no default features and therefore remains gated off.
+[lib]
+path = "../src/lib.rs"
+crate-type = ["cdylib"]
+
+[features]
+default = ["concurrent-matches-rollout"]
+concurrent-matches-rollout = []
+
+[dependencies]
+spacetimedb = { version = "2.6.*" }
+log = "0.4"

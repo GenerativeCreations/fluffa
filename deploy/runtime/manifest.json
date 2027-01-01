@@ -1,0 +1,556 @@
+{
+  "upstream": "https://github.com/clockworklabs/SpacetimeDB.git",
+  "base_commit": "31fd1c8c3346dfec38dfcc2e89c2ecf457cf26ff",
+  "patch_sha256": "01865b2b9ed87c4fca9574ee6668c444a74b57f0087ca226f00988f6064add38",
+  "upstream_license_sha256": "b2d229aeedd643316101fee171683664fd44614a3d55cc1fe61a777ffa439fc8",
+  "files": {
+    "Cargo.lock": "c4dbdbf1a7add7ba27ee786533888ed54ce9223b7d3480edcf99d64d6ace0855",
+    "Cargo.toml": "6bbd59c4cc5eadb0cc06cd7fd8ebc9886fd95dccb63c6dbc188d4f2961321276",
+    "crates/client-api/Cargo.toml": "9d9b120841e3f70069b3cb4fe9a20bb143ef6535c8b6bd60d7cbd06dfc5d46e5",
+    "crates/client-api/src/routes/database.rs": "5d468332236c36010435f168c85307cd31c0b22b80cb1087547939f52f68f602",
+    "crates/client-api/src/routes/subscribe.rs": "d36467d817e8a319206bb4efb844cbd9094b70313bb7428c0494df6bf1dcd78f",
+    "crates/core/Cargo.toml": "93fa305e04e258c470592f1a64de8b0dd8a90b4a08f197d93e7bc9f11e17acd9",
+    "crates/core/src/auth/token_validation.rs": "93551f83d853ce514c4fad6417888ea7fec1ce219684aac4862765a9ec7ef646",
+    "crates/core/src/db/relational_db.rs": "867c98ce48c77bcd271544a2583b33cb949c309ba8afbc068a4175828267da89",
+    "crates/core/src/host/host_controller.rs": "eaf834a67cda005fd033a79b18b449aa259d041854e63651a990ea37c59b4066",
+    "crates/core/src/host/mod.rs": "0c2e0ad19db49ba99840443d42456fe0d17cff3a62ac1ec963434f1e007f3170",
+    "crates/core/src/host/module_host.rs": "8585dd0402c77959122b38bcda6d40ec4cb20b2772e8271b690e60193660aa2a",
+    "crates/core/src/host/v8/mod.rs": "8d2a69b1120d714e4ba7425a01362262cd7446dbe5ef50859f99bb6c0690520e",
+    "crates/core/src/host/wasm_common/module_host_actor.rs": "ce06ca0d1363a3de9c5483cc6724c54bd8b7c2710ff424bbbd4ec2623a2d3798",
+    "crates/core/src/host/wasmtime/mod.rs": "0ff231e89bca44bc770b0373c1cdadfb057b963a74d960e629a8dbecd17add86",
+    "crates/core/src/host/wasmtime/pooling_stack_creator.rs": "8732bc438a506d58650171ff5d5d660d2b8495d20972f8ae837af07fed0c6ee7",
+    "crates/core/src/host/wasmtime/wasm_instance_env.rs": "4100b0999eafec156b4830b593d270348edb47db1a583dd88a0a8c1f7604e7f8",
+    "crates/core/src/host/wasmtime/wasmtime_module.rs": "3a7bdb4d6330aa76fdbac6f93a338bda6a55dcdb85f21a822c69b37d2dd8ed0f",
+    "crates/core/src/lib.rs": "53cdeeb10a2be10718bec98270f310a8b22c2ad0418a38e2679993ce9de22b12",
+    "crates/core/src/subscription/module_subscription_actor.rs": "7dad3d11893c0b48032d3b69a4145f062df5d54a09484e6010e7486a002a87da",
+    "crates/core/src/subscription/module_subscription_manager.rs": "31c2346a626db9dc1ab6def6280d0f0269fded80b803642b82a392b713f88208",
+    "crates/core/src/worker_metrics/mod.rs": "6366177869326b1d6fb45c1ea0428d8e1742fb833884fcff6b867c69844456a3",
+    "crates/pg/Cargo.toml": "2d1b7e3a2238606130a82b2c36dd96049d718f395623693c23248c67de1fc1c6",
+    "crates/pg/src/pg_server.rs": "abc2870e81bdbda90d9de4e25844702249a93db0b41c22e04428d052c0c36b8e",
+    "crates/schema/src/auto_migrate.rs": "350029d9ce2aa3794d0db1a0c859427cce955843c52d2e6bd49107337d293f83",
+    "crates/standalone/Cargo.toml": "bb85fcc5ea274977b4bbb3959186660c057a827f6d97deaa64dcdb48442e12c2",
+    "crates/standalone/src/lib.rs": "db979871e3ffdad0c0cd1a49ac995237d588d34cbe6092fe600e6b847b175d36",
+    "crates/standalone/src/subcommands/start.rs": "533ea82e7291019ff8f06ed2782d5ac4c7dc2409f0bf7d1497935ed7c33adbf8",
+    "rust-toolchain.toml": "9cbc9e237b41fea28069e744632d73ac88b0d842602c8cfd2de3013f91b768bd",
+    "vendor/spacetimedb-jwks/.cargo-ok": "afbf9d0f3560b0fd7795e81c42a0a79ee6b6fc67e064f77826aee642cad28d91",
+    "vendor/spacetimedb-jwks/.cargo_vcs_info.json": "82e1e303f6b06b8e47e9078e92f5ee8276915f99943d14a5f86be22d3ec2b0d5",
+    "vendor/spacetimedb-jwks/.github/workflows/release.yml": "a8a03e8b702b943b70578a19cdf0d231cda24e5ea2d250bbaec86729bd6cd199",
+    "vendor/spacetimedb-jwks/.gitignore": "c56679c2f63ac0e32959d94e311175cc482eebeda7b641692f8770b7641bd4f3",
+    "vendor/spacetimedb-jwks/CHANGELOG.md": "4c87ea165e9064310edd0f5beb8790396150c1d2651148da1828df5625daced1",
+    "vendor/spacetimedb-jwks/Cargo.toml": "f55a2d8657e541c214b0e0940d2138ef022fa10126df5e6a0c09388dc7abf0ff",
+    "vendor/spacetimedb-jwks/Cargo.toml.orig": "be3d15c025adebe4e4a2a1666fb29ab5fda5b99e18464ee49228be1ed2f964b3",
+    "vendor/spacetimedb-jwks/FLUFFA-PATCH.md": "b77bb94e285dde316249365a29b5d75bce29bff1acc06b2c30531efa7e74fcd9",
+    "vendor/spacetimedb-jwks/LICENSE": "ed7e8786213d53578ae3a5c62a627461f607969b398319ae7334d5f8d7db367e",
+    "vendor/spacetimedb-jwks/README.md": "d7d20734f61bbcf259e014fdd933dc0de87f1f1f450ac17413f987ddc891b67d",
+    "vendor/spacetimedb-jwks/src/lib.rs": "2a6953a38d573ada312491a43427754fe3570baf9c31e224cb0e2bc47df569d8"
+  },
+  "patch_replay": {
+    "base_commit": "31fd1c8c3346dfec38dfcc2e89c2ecf457cf26ff",
+    "patch_sha256": "01865b2b9ed87c4fca9574ee6668c444a74b57f0087ca226f00988f6064add38",
+    "files": 39,
+    "full_diff_file_set_matches_manifest": true,
+    "check_passed": true,
+    "applied_file_hashes_match": true,
+    "full_checkout": true,
+    "scope": "Applied to a fresh upstream checkout by verify-inputs.py --apply."
+  },
+  "tested_binary": {
+    "sha256": "3bbbc77d2731c820c98d98a72b3da562ae8e5ad5eb3308ed8eac1d855d183447",
+    "platform": "aarch64-apple-darwin",
+    "profile": "dev",
+    "rust": "1.95.0",
+    "path_in_build_tree": ".target-security/debug/spacetimedb-standalone",
+    "matches_current_source": false,
+    "source_patch_sha256": "ce1abe9445d32f6255e65fba1eadbfc3261e90a38bd64bc5b30de1de64257ef6",
+    "source_package_git_commit": "30ba3816f4c0fb3a188af50b64ec114800540553"
+  },
+  "linux_image_verified": false,
+  "public_release_approved": false,
+  "source_revision": "fluffa-roster-privacy-wasmtime48012-openssl3510",
+  "candidate_binary": {
+    "sha256": "a2c3bf1e17d9536f6b23ec0417b27deb6e03e44f93bf545721f005c6c0965e7d",
+    "platform": "aarch64-apple-darwin",
+    "profile": "dev",
+    "rust": "1.95.0",
+    "path_in_build_tree": ".target-security/debug/spacetimedb-standalone",
+    "source_patch_sha256": "90e1baf96f0bee3b6eb7b1b766d81737b85de929a2764409d796fde59855c3ce",
+    "matches_current_source": false,
+    "native_test_groups_passed": {
+      "standalone_shutdown": 4,
+      "core_fuel": 2
+    },
+    "live_signals_verified": true,
+    "live_signal_scope": "macOS ARM64 dev profile, PG disabled: SIGINT/SIGTERM after client disconnect plus an additional SIGTERM with two SDK WebSockets retained until remote closure; no wire close-frame handshake, PG, Linux PID 1 or Railway claim",
+    "live_recovery_evidence": {
+      "SIGTERM": "docs/evidence/server-adversarial/fluffa-e2e-runtime-security-20260912-sigterm-a/manifest.json",
+      "SIGINT": "docs/evidence/server-adversarial/fluffa-e2e-runtime-security-20260912-sigint-a/manifest.json",
+      "SIGTERM_active_sdk": "docs/evidence/server-adversarial/fluffa-e2e-runtime-security-20260912-active-sigterm-a/manifest.json"
+    },
+    "active_sdk_sigterm_recovery": {
+      "evidence": "docs/evidence/server-adversarial/fluffa-e2e-runtime-security-20260912-active-sigterm-a/manifest.json",
+      "runtime_sha256": "a2c3bf1e17d9536f6b23ec0417b27deb6e03e44f93bf545721f005c6c0965e7d",
+      "wasm_sha256": "f5e6cc7fd41534b01424280029a63834f6cb12483700d674c5e3e8581e727d77",
+      "port": 3025,
+      "server_pids": [
+        53659,
+        53713
+      ],
+      "server_exits": [
+        0,
+        0
+      ],
+      "before_client_pid": 53697,
+      "before_client_exit": 0,
+      "active_connections_at_ready": 2,
+      "remote_closures_before_client_cleanup": 2,
+      "closure_delays_after_signal_request_ms": [
+        2,
+        1
+      ],
+      "sdk_checks_before": 8,
+      "sdk_checks_after": 8,
+      "same_keys_data_identity_roster_ownership_movement_clock_recovery": true,
+      "forced_kill_sent": false,
+      "scope": "Native macOS ARM64 dev binary, SIGTERM, HTTP/WebSocket serving branch with PG disabled; only first shutdown retains active SDK clients",
+      "wire_close_frame_handshake_verified": false,
+      "lossless_inflight_delivery_verified": false,
+      "pg_verified": false,
+      "linux_container_verified": false,
+      "railway_verified": false,
+      "retained_log_warnings": [
+        "websocket connection aborted",
+        "failed to send update message to client: client disconnected",
+        "Broken pipe during after-client disconnect"
+      ],
+      "public_evidence_secret_check": {
+        "files_checked": 8,
+        "exact_test_tokens_checked": 2,
+        "exact_token_matches": 0,
+        "raw_jwt_patterns": 0,
+        "pem_private_key_blocks": 0
+      },
+      "evidence_sha256": {
+        "first-start.log": "ac725b5dfb58b1e9afccd234e5cd6d9b650b9d6062a096371a26d7d341d5c556",
+        "manifest.json": "2b2e6e05167fbce8dc6a064f8555f23ac4f9c80f402f47b437910e23d674dd6e",
+        "publish.log": "bef757eb2eb3fc65f17be24f4ec121019a285c26624f5d9678e0ef34054f8d01",
+        "sdk-after.json": "621fd098545bf4fcab2a6024b276f40beb42e0b4625ffcd2b07ca0a5fb0aaffb",
+        "sdk-after.log": "5003af69fec225c2c09220b034ea857a756aa6f0cf7ecbac3291e027ee8bfcf1",
+        "sdk-before.json": "98cf809c291926532b85f8f3fa0caa14d4de2ab7fdc29b8ca17ea77364a326ab",
+        "sdk-before.log": "3217fbbf896329db7bcc9bc132d7e0480ad1c965137cd1201920e7e843bf6e7a",
+        "second-start.log": "e1c4bfd505c9b0ca78a04923f67c6214758ae9649d91b0a59bd5d622231f86a8"
+      }
+    },
+    "source_revision": "sigterm-candidate-20260912"
+  },
+  "historical_source_verification": {
+    "rustfmt_check": true,
+    "native_tests": "passed: 4 standalone shutdown tests and 2 retained core fuel tests",
+    "binary_build": "passed: locked/offline jobs2 macOS ARM64 dev profile; see candidate_binary",
+    "live_signals": "passed: real SIGINT and SIGTERM macOS HTTP/WebSocket-branch durable restart; additional SIGTERM with two active SDK connections closed remotely; active-client SIGINT, wire close-frame handshake, PG branch and Linux container PID 1 pending",
+    "evidence": "docs/evidence/2026-09-12/runtime-sigterm-native/manifest.json"
+  },
+  "current_source_verification": {
+    "source_revision": "fluffa-roster-privacy-wasmtime48012-openssl3510",
+    "source_patch_sha256": "01865b2b9ed87c4fca9574ee6668c444a74b57f0087ca226f00988f6064add38",
+    "source_files": 39,
+    "native_tests": {
+      "passed": 30,
+      "failed": 0,
+      "platform": "x86_64-unknown-linux-gnu"
+    },
+    "evidence": "docs/evidence/2026-12-23/linux-runtime/README.md (development history only)"
+  },
+  "dependency_advisory_remediation": {
+    "wasmtime": "48.0.7",
+    "wasmtime_internal_family": "48.0.7",
+    "cranelift_family": "0.135.7",
+    "tokio": "1.51.6",
+    "ctutils": "0.4.4",
+    "openssl": "0.10.80",
+    "openssl_sys": "0.9.117",
+    "serde_with": "3.21.0",
+    "serde_with_macros": "3.21.0",
+    "required_linked_native_openssl": "3.5.10",
+    "native_openssl_restoration_and_linkage_verified": true,
+    "resolved_workspace_lock_sha256": "54b466a5c7799d7fe51d706503ec35d8a253cafae400be98ea646fef2abcb8fa",
+    "scope": "Current exact ethnum1.5.3 preflight plus actual nativeC/probeD source-matched proof. Earlier34-pair query results and their f12 lock scope are retained historically, not presented as a fresh full-graph scan. Known dev-only bit-vec and other inherited qualifications remain. No Linux/image/public release clearance.",
+    "new_target_normal_build_graph_verified": true,
+    "release_features": [
+      "--no-default-features",
+      "--features",
+      "fluffa-wasm-only"
+    ],
+    "linux_image_verified": false,
+    "current_clearance": false,
+    "as_of": "2026-10-25",
+    "historical_34_pair_query_scope": "historical_dependency_advisory_remediation_before_ethnum153",
+    "ethnum_153_preflight": {
+      "package": "ethnum",
+      "version": "1.5.3",
+      "exact_package_versions_checked": 1,
+      "preflight_sha256": "3be5f7190a1d46ca1d6fc86e8c3917d6a2564bccfbfa70017f926b9c764b300f",
+      "acquisition_receipt_sha256": "b7efb3f99a48f88e4390621d8eca2e0edd1826c2ede1a7427665a58d9ad58044",
+      "source_comparison_sha256": "ad5e223c6ce2c4f9a81c68380c7a633ec980c1619d724e9de8cde906a99a84c0",
+      "exact_OSV_query_findings": 0,
+      "exact_GitHub_advisory_query_findings": 0,
+      "query_errors": 0,
+      "qualification": "Bounded exact-version metadata/advisory review before separate acquisition/adoption; not a guarantee of no vulnerabilities/incidents and not a fresh combined34+1 full-graph query."
+    }
+  },
+  "current_candidate_binary": {
+    "sha256": "20fee6014db02030c6f25886915c0628d0d11104c7fce380dd798184b1751ea0",
+    "platform": "x86_64-unknown-linux-gnu",
+    "profile": "release",
+    "rust": "1.99.1",
+    "source_revision": "fluffa-roster-privacy-wasmtime48012-openssl3510",
+    "source_patch_sha256": "01865b2b9ed87c4fca9574ee6668c444a74b57f0087ca226f00988f6064add38",
+    "matches_current_source": true,
+    "native_tests_passed": 30,
+    "openssl_linked_version": "3.5.10",
+    "openssl_static_selection_verified": true,
+    "openssl_source_signature_verified": false,
+    "built_in_release_image": false,
+    "evidence": "docs/evidence/2026-12-23/linux-runtime/README.md (development history only)"
+  },
+  "previous_source_verification_20261004": {
+    "source_revision": "wasm-only-advisory-candidate-20261004",
+    "source_patch_sha256": "d8d021003b5b1086c52288e3234fae1344530f59b6329f9ce205dab6f5c9425e",
+    "native_tests": "passed: 10 focused tests; actual OpenSSL3.5.9 marker verified",
+    "binary_build": "passed: locked/offline macOS ARM64 compact asserted dev profile",
+    "live_signals": "passed: macOS HTTP/WebSocket SIGTERM during active two-client old-to-new recovery; both runtime exits0; no forced kill",
+    "evidence": "docs/evidence/2026-10-04/runtime-advisories/final-native-verification.json",
+    "durable_47_to_48_upgrade": "passed on fresh disposable owned state with fixed production module and same signing keys/data; no republish or cache clearing",
+    "rustfmt_check": true,
+    "type_api_check": "passed: frozen source, locked/offline WASM-only ARM64 standalone; verified static OpenSSL3.5.9 selection and actual linked version",
+    "rustfmt_scope": "Patched upstream Rust files; published vendored JWKS source intentionally unchanged",
+    "live_recovery_evidence": "docs/evidence/server-adversarial/fluffa-e2e-runtime-security-20261005-wasm48-b/root-verification.json"
+  },
+  "previous_dependency_advisory_remediation_20261004": {
+    "wasmtime": "48.0.4",
+    "wasmtime_internal_family": "48.0.4",
+    "openssl": "0.10.80",
+    "openssl_sys": "0.9.117",
+    "serde_with": "3.21.0",
+    "serde_with_macros": "3.21.0",
+    "primary_fix_floor_report": "docs/security/2026-10-04-advisory-refresh.md",
+    "linux_image_verified": false,
+    "exact_graph_evidence": "docs/evidence/2026-10-04/runtime-advisories/standalone-linux-graph.json",
+    "exact_graph_pairs": 506,
+    "registry_pairs_queried": 477,
+    "osv_evidence": "docs/evidence/2026-10-04/runtime-advisories/osv-exact-graph.json",
+    "osv_returned_vulnerability_findings": 0,
+    "osv_returned_maintenance_notices": 4,
+    "native_openssl": {
+      "lock_vendor_helper": "openssl-src 300.5.3+3.5.4",
+      "bundled_c_version": "3.5.4",
+      "required_linked_c_version": "3.5.9",
+      "selection": "pinned official static build via OPENSSL_NO_VENDOR=1 and OPENSSL_DIR; input/link verification required",
+      "verified": true,
+      "primary_advisory_url": "https://openssl-library.org/news/vulnerabilities/",
+      "registry_evidence": "docs/evidence/2026-10-04/runtime-advisories/openssl-src-published-input.json",
+      "input_build_verified": true,
+      "selected_tests": {
+        "recipes": 2,
+        "tests": 207,
+        "passed": true
+      },
+      "native_signature_verified": false,
+      "actual_linked_version": "3.5.9",
+      "static_link_selection_verified": true,
+      "signature_verified": false,
+      "verification_scope": "Native macOS ARM64 checksum-verified source, static paths/archive hashes and actual Rust linked-library version test; no Linux signature/image acceptance"
+    },
+    "release_features": [
+      "--no-default-features",
+      "--features",
+      "fluffa-wasm-only"
+    ],
+    "v8_excluded_from_selected_normal_build_graph": true,
+    "upstream_js_default_preserved": true,
+    "upstream_js_default_preserved_scope": "Source/default-feature preservation only; no final JS-enabled build executed",
+    "upstream_js_default_build_verified": false,
+    "historical_as_of": "2026-10-04",
+    "current_clearance": false,
+    "current_status": "October24 parent audit reports new Wasmtime/Tokio/ctutils findings; exact target checks and upgrades remain a separate task. Retained October4 evidence is not current clearance."
+  },
+  "previous_current_candidate_binary_20261004": {
+    "sha256": "fa23e07aef7fc16eb9bac30d1307c6a9bb122e5e6e5606b94163548b9df38a39",
+    "platform": "aarch64-apple-darwin",
+    "profile": "dev opt-level0 debug0 debug-assertions=true; incremental=false jobs2",
+    "rust": "1.95.0",
+    "path_in_build_tree": ".target-security/debug/spacetimedb-standalone",
+    "source_patch_sha256": "d8d021003b5b1086c52288e3234fae1344530f59b6329f9ce205dab6f5c9425e",
+    "source_revision": "wasm-only-advisory-candidate-20261004",
+    "matches_current_source": false,
+    "native_tests_passed": {
+      "core_fuel": 2,
+      "core_wasm_only_profile": 2,
+      "standalone_shutdown": 4,
+      "stored_js_reset_rejection": 1,
+      "actual_openssl_version": 1
+    },
+    "openssl_linked_version": "3.5.9",
+    "openssl_static_selection_verified": true,
+    "v8_excluded_from_selected_normal_build_graph": true,
+    "live_recovery_verified": true,
+    "linux_image_verified": false,
+    "live_recovery_scope": "macOS ARM64 asserted dev profile; old47-to-new48, two SDK identities, current ownership, saved roster, clock and movement; not Linux/container/public/physical-device proof",
+    "live_recovery_evidence": "docs/evidence/server-adversarial/fluffa-e2e-runtime-security-20261005-wasm48-b/root-verification.json",
+    "historical_scope": "Retained October4 source/binary evidence only; does not include shutdown-transport-boundary candidate"
+  },
+  "previous_current_source_verification_before_local_jwt_only": {
+    "source_revision": "dependency-core-test-util-source-candidate-20261025",
+    "source_only": false,
+    "source_delta": "core dev-only Tokio test-util; no Rust implementation change",
+    "core_test_rebuild": "Passed after the core dev-only test-util declaration: held-writer durability 1, core fuel 2 and core WASM-only profile 2; zero filtered selections rejected. Standalone tests/build are recorded separately.",
+    "transport_scope": "Previous source: four expected baseline failures and four corrected passes; Rust implementation unchanged",
+    "binary_build": "macOS ARM64 dev binary built; e732ceeb2e24b82f116d533301a263803b76ea36a581f631c59723729284c5af",
+    "release_clearance": false,
+    "native_tests": "11 remaining focused tests passed; transport4red/4green retained from preceding identical Rust/lock source, before core dev-only declaration",
+    "live_signals": "Not attempted for this refreshed source/binary"
+  },
+  "authentication_policy": {
+    "profile": "fluffa-wasm-only",
+    "local_signature_first": true,
+    "issuer_agnostic_local_signature": true,
+    "oidc_fallback_enabled": false,
+    "runtime_opt_out": false,
+    "upstream_default_oidc_behavior_preserved": true,
+    "six_mock_validator_tests_executed": true,
+    "actual_public_route_non_egress_verified": true,
+    "scope": "Only FullTokenValidator under the explicit Fluffa profile. Direct OIDC validator types remain available for upstream/default callers; no global network policy certification.",
+    "actual_public_route_non_egress_scope": "NativeC macOS local mint200/bearer200/short204/forged401; one fake loopback destination observed0acceptedTCP/0GET. No global non-egress/Linux/gateway/public deployment claim."
+  },
+  "previous_current_source_verification_before_ethnum153": {
+    "source_revision": "fluffa-local-jwt-only-expiry-fixture-v2-20261025",
+    "source_only": true,
+    "source_delta": "FullTokenValidator compile-time local-key-only rejection under fluffa-wasm-only, before issuer parsing/OIDC; six mock no-call tests; upstream fallback retained outside profile. Expired fixture issued2h ago and expired1h ago.",
+    "native_tests": "not compiled or executed for this candidate",
+    "binary_build": "not compiled; e732 remains historical source and egress reproduction only",
+    "live_public_route_non_egress": "pending new binary and actual public route probe; pre-fix e732 demonstrated401 plus one fake discovery GET",
+    "release_clearance": false
+  },
+  "ethnum153_adoption": {
+    "preflight_sha256": "3be5f7190a1d46ca1d6fc86e8c3917d6a2564bccfbfa70017f926b9c764b300f",
+    "acquisition_receipt_sha256": "b7efb3f99a48f88e4390621d8eca2e0edd1826c2ede1a7427665a58d9ad58044",
+    "source_comparison_sha256": "ad5e223c6ce2c4f9a81c68380c7a633ec980c1619d724e9de8cde906a99a84c0",
+    "metadata_receipt_sha256": "ed1a39308d5359f2dedc85e7153fc5704c6da6ca960b86a9ea9257a49fbb298e",
+    "parent_manifest_sha256": "6aa3260cc0a04eb4435771185bea85697a12175359f8edd063862a0967570aec",
+    "source_lock_sha256": "54b466a5c7799d7fe51d706503ec35d8a253cafae400be98ea646fef2abcb8fa",
+    "no_runtime_rust_code_delta": true,
+    "cache_scope": "Exact approved1.5.3 archive/source already present at retained B baseline; no append/extraction. Full6f84acc and filtered5a8eeb1c unchanged. Known Cargo bookkeeping is mutable and is not registry payload.",
+    "darwin_union_pairs": 506,
+    "linux507_recipe": "Historical pre-Linux-metadata state: the earlier retained507 recipe used ethnum1.5.2. Subsequent actual Linux metadata equality was separately recorded (receiptSHA256f1563732ebdd12a46987a6a93f4339d568ae5442aef485cb97d1dd235c7e24ce), with425/439/478/478 scopes and507union. This record does not claim a Linux build or CI execution; packaging/CI adoption is separate.",
+    "native_build_performed": true,
+    "native_receipt_sha256": "8c37ebd3950a5787a5542f7e7918ca16e1b645aa9de596c1b197fb3de2b3d5f5",
+    "probe_receipt_sha256": "a5bd71bac911978aa40cf115042806c8f85d41a07d75006e95d326a7c62bd0dc",
+    "prepared_input_manifest_sha256": "651acb9a94a0fc0281a58a1146378ff37fdca48c3352e32530a79d2fb3667433"
+  },
+  "prepared_input_manifest_sha256": "651acb9a94a0fc0281a58a1146378ff37fdca48c3352e32530a79d2fb3667433",
+  "historical_current_source_verification_at_preparation": {
+    "source_revision": "fluffa-local-jwt-only-ethnum153-rust1991-source-candidate",
+    "source_only": true,
+    "source_delta": "Only workspace ethnum floor1.5.0\u21921.5.3, exact locked ethnum1.5.2\u21921.5.3 checksum and Rust toolchain1.95.0\u21921.99.1. Runtime Rust code and vendored JWKS bytes unchanged.",
+    "darwin_graphs": [
+      {
+        "scope": "normal-build",
+        "registry_pairs": 477,
+        "identity_features_sha256": "40d1c41cfee042fc6fe7a3db146467b0bbd3821d8e8801fee4c978907b760891",
+        "only_ethnum_pair_changed": true,
+        "raw_sha256": "f6b41366abd3319087ede487a740089f0a374d0dcdeb7af3b1f6ec35b6b8b7fe",
+        "retained_D_reused": true
+      },
+      {
+        "scope": "core-tests",
+        "registry_pairs": 428,
+        "identity_features_sha256": "5a47cacd8432827964711e72ec1320d84285714b8434d4e6647ae1cff1a2e619",
+        "only_ethnum_pair_changed": true,
+        "raw_sha256": "750ccd51e6a388076a97d56ab652ddd9d41633bcec13e9a5d61ebf66e27a1d47",
+        "retained_D_reused": false
+      },
+      {
+        "scope": "client-api-tests",
+        "registry_pairs": 442,
+        "identity_features_sha256": "83c4555ca263dafeaf4191904a56a3fb1f90a66667a85044d3ead5279c480689",
+        "only_ethnum_pair_changed": true,
+        "raw_sha256": "1f3aee8f71c5fcd2abd0bc7bd302db1bdd98a315a47cf018ca9bfd2bcc548e7a",
+        "retained_D_reused": false
+      },
+      {
+        "scope": "standalone-tests",
+        "registry_pairs": 477,
+        "identity_features_sha256": "40d1c41cfee042fc6fe7a3db146467b0bbd3821d8e8801fee4c978907b760891",
+        "only_ethnum_pair_changed": true,
+        "raw_sha256": "8335ac88ecc83aa7493335fd0db7b632121342b6bc831cd66cd4a0f97bda5702",
+        "retained_D_reused": false
+      }
+    ],
+    "native_tests": "No21-test pass; nativeA failed Cargo fingerprint setup, nativeB failed ethnum1.5.2 compile. Corrected candidate not compiled.",
+    "binary_build": "Pending; all retained binaries including e732 are historical mismatched-source evidence.",
+    "live_public_route_non_egress": "Pending new binary; existing e732 pre-fix observation remains historical.",
+    "release_clearance": false
+  },
+  "historical_current_candidate_binary_before_nativeC": {
+    "sha256": "e732ceeb2e24b82f116d533301a263803b76ea36a581f631c59723729284c5af",
+    "platform": "aarch64-apple-darwin",
+    "profile": "dev opt-level0 debug0 debug-assertions=true; incremental=false jobs2",
+    "rust": "1.95.0",
+    "path_in_owned_target": "debug/spacetimedb-standalone",
+    "source_patch_sha256": "0a650099d23d2b7892c5ab8236f6af781fa65ceae46f9b2273f4f5eb5673452a",
+    "source_revision": "dependency-core-test-util-source-candidate-20261025",
+    "matches_current_source": false,
+    "native_test_groups_passed": {
+      "held_writer_durability": 1,
+      "core_fuel": 2,
+      "core_wasm_only_profile": 2,
+      "standalone_shutdown": 4,
+      "stored_js_reset_rejection": 1,
+      "actual_openssl_version": 1
+    },
+    "transport_comparison_reused": {
+      "baseline_expected_failures": 4,
+      "corrected_passes": 4,
+      "scope": "Same Rust implementation and lock; transport red/green executed before core-only dev test-util declaration, no rerun"
+    },
+    "openssl_linked_version": "3.5.9",
+    "openssl_static_selection_verified": true,
+    "v8_excluded_from_selected_normal_build_graph": true,
+    "live_recovery_verified": false,
+    "linux_image_verified": false,
+    "public_release_approved": false
+  },
+  "historical_dependency_advisory_remediation_before_ethnum153": {
+    "wasmtime": "48.0.7",
+    "wasmtime_internal_family": "48.0.7",
+    "cranelift_family": "0.135.7",
+    "tokio": "1.51.6",
+    "ctutils": "0.4.4",
+    "openssl": "0.10.80",
+    "openssl_sys": "0.9.117",
+    "serde_with": "3.21.0",
+    "serde_with_macros": "3.21.0",
+    "required_linked_native_openssl": "3.5.9",
+    "native_openssl_restoration_and_linkage_verified": true,
+    "resolved_workspace_lock_sha256": "f12ce5759bb1350bd9f4af1f47379f326f8c28ea8409d9456cb2735d7840ba0f",
+    "exact_new_lock_pairs_queried": 34,
+    "new_lock_pair_query_errors": 0,
+    "new_lock_pair_osv_findings": 0,
+    "scope": "Exact refreshed locked normal/build and package-specific test graphs; current public target metadata checks and isolated native proof. bit-vec0.8.0 remains advisory-affected in dev-only default,std graph with all deserializers absent; unknown MSRVs retained; no Linux/image/live/public clearance.",
+    "new_target_normal_build_graph_verified": true,
+    "release_features": [
+      "--no-default-features",
+      "--features",
+      "fluffa-wasm-only"
+    ],
+    "linux_image_verified": false,
+    "current_clearance": false,
+    "as_of": "2026-10-24"
+  },
+  "previous_current_source_verification_before_roster_privacy": {
+    "source_revision": "fluffa-local-jwt-only-ethnum153-rust1991-source-candidate",
+    "source_only": false,
+    "prepared_input_manifest_sha256": "651acb9a94a0fc0281a58a1146378ff37fdca48c3352e32530a79d2fb3667433",
+    "source_patch_sha256": "f02dad8bd06f486162c363f90a3a1c2375fd4ffb791060cfab32945632abf881",
+    "source_files": 35,
+    "source_delta_from_prepared_input": "No source, patch or hash-map changes; publication metadata only.",
+    "darwin_graphs": [
+      {
+        "scope": "normal-build",
+        "registry_pairs": 477,
+        "identity_features_sha256": "40d1c41cfee042fc6fe7a3db146467b0bbd3821d8e8801fee4c978907b760891",
+        "only_ethnum_pair_changed": true,
+        "raw_sha256": "f6b41366abd3319087ede487a740089f0a374d0dcdeb7af3b1f6ec35b6b8b7fe",
+        "retained_D_reused": true
+      },
+      {
+        "scope": "core-tests",
+        "registry_pairs": 428,
+        "identity_features_sha256": "5a47cacd8432827964711e72ec1320d84285714b8434d4e6647ae1cff1a2e619",
+        "only_ethnum_pair_changed": true,
+        "raw_sha256": "750ccd51e6a388076a97d56ab652ddd9d41633bcec13e9a5d61ebf66e27a1d47",
+        "retained_D_reused": false
+      },
+      {
+        "scope": "client-api-tests",
+        "registry_pairs": 442,
+        "identity_features_sha256": "83c4555ca263dafeaf4191904a56a3fb1f90a66667a85044d3ead5279c480689",
+        "only_ethnum_pair_changed": true,
+        "raw_sha256": "1f3aee8f71c5fcd2abd0bc7bd302db1bdd98a315a47cf018ca9bfd2bcc548e7a",
+        "retained_D_reused": false
+      },
+      {
+        "scope": "standalone-tests",
+        "registry_pairs": 477,
+        "identity_features_sha256": "40d1c41cfee042fc6fe7a3db146467b0bbd3821d8e8801fee4c978907b760891",
+        "only_ethnum_pair_changed": true,
+        "raw_sha256": "8335ac88ecc83aa7493335fd0db7b632121342b6bc831cd66cd4a0f97bda5702",
+        "retained_D_reused": false
+      }
+    ],
+    "native_tests": {
+      "passed": 21,
+      "groups": {
+        "transport": 4,
+        "held-writer": 1,
+        "fuel": 2,
+        "wasm-only": 2,
+        "shutdown": 4,
+        "stored-js": 1,
+        "native-marker": 1,
+        "auth": 6
+      },
+      "receipt_sha256": "8c37ebd3950a5787a5542f7e7918ca16e1b645aa9de596c1b197fb3de2b3d5f5",
+      "public_summary_sha256": "3c6d62cd5f882248ac637b3174616c4c57a83589e8b469e83284c323770f1c70",
+      "summary_evidence_scope": "SHA256-only reference to sanitized development evidence; no relative package file or exported receipt is implied."
+    },
+    "binary_build": {
+      "sha256": "b4e3c36f41f936d5464feb381c5739df611c7fa226a86d228919c08c5732f1f9",
+      "platform": "aarch64-apple-darwin",
+      "rust": "1.99.1",
+      "profile": {
+        "kind": "dev",
+        "opt_level": 0,
+        "debug_info": 0,
+        "debug_assertions": true,
+        "overflow_checks": true,
+        "incremental": false,
+        "jobs": 2
+      }
+    },
+    "local_public_auth_routes": {
+      "mint": 200,
+      "valid_bearer": 200,
+      "short_verify": 204,
+      "forged_issuer": 401,
+      "fake_accepted_tcp_connections": 0,
+      "fake_HTTP_GETs": 0,
+      "receipt_sha256": "a5bd71bac911978aa40cf115042806c8f85d41a07d75006e95d326a7c62bd0dc",
+      "public_summary_sha256": "ed190e5734ae2758c4b23605ae2b96ec25a7bab3f8a5ab9b0faa883d6c8ee650",
+      "qualification": "One bounded local forged-issuer stimulus under the explicit WASM-only profile; no global egress or deployment inference.",
+      "summary_evidence_scope": "SHA256-only reference to sanitized development evidence; no relative package file or exported receipt is implied."
+    },
+    "linux_build_verified": false,
+    "release_clearance": false
+  },
+  "previous_current_candidate_binary_before_roster_privacy": {
+    "sha256": "b4e3c36f41f936d5464feb381c5739df611c7fa226a86d228919c08c5732f1f9",
+    "platform": "aarch64-apple-darwin",
+    "profile": "dev opt-level0 debug0 debug-assertions=true overflow-checks=true; incremental=false jobs2",
+    "rust": "1.99.1",
+    "source_revision": "fluffa-local-jwt-only-ethnum153-rust1991-source-candidate",
+    "source_patch_sha256": "f02dad8bd06f486162c363f90a3a1c2375fd4ffb791060cfab32945632abf881",
+    "prepared_input_manifest_sha256": "651acb9a94a0fc0281a58a1146378ff37fdca48c3352e32530a79d2fb3667433",
+    "matches_current_source": false,
+    "native_tests_passed": 21,
+    "native_receipt_sha256": "8c37ebd3950a5787a5542f7e7918ca16e1b645aa9de596c1b197fb3de2b3d5f5",
+    "openssl_linked_version": "3.5.9",
+    "openssl_static_selection_verified": true,
+    "openssl_source_signature_verified": true,
+    "v8_excluded_from_selected_normal_build_graph": true,
+    "local_public_auth_route_probe_verified": true,
+    "probe_receipt_sha256": "a5bd71bac911978aa40cf115042806c8f85d41a07d75006e95d326a7c62bd0dc",
+    "live_recovery_verified": false,
+    "linux_image_verified": false,
+    "public_release_approved": false
+  }
+}

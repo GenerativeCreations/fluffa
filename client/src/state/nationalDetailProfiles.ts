@@ -1,0 +1,58 @@
+import type { NationalDetailProfile } from "../scene/stadium/nationalDetailGeometry";
+
+export interface CountryDetailProfile extends NationalDetailProfile {
+  /** Authored art direction; not a claim to reproduce a real venue. */
+  note: string;
+}
+
+/** Country-selected entrance and forecourt details complement the established setting. */
+export const NATIONAL_DETAIL_PROFILES: Readonly<Record<number, CountryDetailProfile>> = {
+  0: { gateway: "canopy", forecourt: "wave", stone: "#e8ddbd", trim: "#415c50", accent: "#edc34e", clusters: 1, note: "Cream canopy and flowing promenade paving around the Rio bowl." },
+  1: { gateway: "pylon", forecourt: "steps", stone: "#d7d7ca", trim: "#73aacc", accent: "#f1dfaf", note: "Stepped urban forecourt and tall pale entrance piers echo the obelisk plaza." },
+  2: { gateway: "arcade", forecourt: "checker", stone: "#d8ccb5", trim: "#495c68", accent: "#9e5655", note: "Pale masonry arcades, dark metal trim and a formal checked forecourt." },
+  3: { gateway: "truss", forecourt: "stone", stone: "#baad94", trim: "#414944", accent: "#bb7952", note: "Exposed structural framing and sober stone entrance paving." },
+  4: { gateway: "arcade", forecourt: "rays", stone: "#d8b88a", trim: "#9c614d", accent: "#e9c675", note: "Warm arcades and sunburst paving alongside the terracotta composition." },
+  5: { gateway: "arcade", forecourt: "stone", stone: "#ddd2b4", trim: "#938e72", accent: "#b8735a", note: "Layered pale arcade entrances and a stone plaza echo the Colosseum setting." },
+  6: { gateway: "arcade", forecourt: "wave", stone: "#e4ddc7", trim: "#567c91", accent: "#416852", note: "Blue-edged masonry and wave paving extend the waterfront setting." },
+  7: { gateway: "gable", forecourt: "garden", stone: "#ad765f", trim: "#e3d9bc", accent: "#d59048", note: "Brick-colored gabled entries and planted forecourts support the tulip landscape." },
+  8: { gateway: "gable", forecourt: "checker", stone: "#9f7868", trim: "#d3c8ae", accent: "#b29a64", note: "Gabled masonry entries with restrained checker paving." },
+  9: { gateway: "truss", forecourt: "rays", stone: "#adb8b6", trim: "#4f667c", accent: "#af615d", note: "Broad metal entrance framing and a radial event plaza for the megadome." },
+  10: { gateway: "terrace", forecourt: "weave", stone: "#c79c76", trim: "#3c7660", accent: "#dba851", note: "Stepped warm masonry with a colorful woven forecourt rhythm." },
+  11: { gateway: "timber", forecourt: "garden", stone: "#b8b49c", trim: "#6e5748", accent: "#ce9890", note: "Layered timber entrances and planted stone courts beneath the blossom setting." },
+  12: { gateway: "timber", forecourt: "checker", stone: "#c4c3ac", trim: "#49636a", accent: "#ac625e", note: "Timber entry framing and a crisp geometric courtyard under the night skyline." },
+  13: { gateway: "canopy", forecourt: "weave", stone: "#c6b894", trim: "#376b50", accent: "#e5d9b1", note: "Broad shaded entrances with alternating green and pale woven paving." },
+  14: { gateway: "timber", forecourt: "weave", stone: "#bd9c73", trim: "#5e5345", accent: "#d2af4e", note: "Timber entrances and woven gold accents extend the existing kente trim." },
+  15: { gateway: "pylon", forecourt: "rays", stone: "#cdb58a", trim: "#5a7554", accent: "#d8b75e", note: "Warm entrance piers and a sunburst plaza beside the open coastal bowl." },
+  16: { gateway: "arcade", forecourt: "checker", stone: "#d4d2b9", trim: "#ad615b", accent: "#eee5cd", note: "Stone arcade entry and checked forecourt beside the coastal fortress." },
+  17: { gateway: "canopy", forecourt: "quay", stone: "#d9d5bd", trim: "#719aa9", accent: "#c6aa64", note: "Light waterfront shade and a quay-style approach to the harbour ground." },
+  18: { gateway: "terrace", forecourt: "garden", stone: "#c6aa83", trim: "#64765d", accent: "#d7b153", note: "Layered entrance terraces and planted courts complement the Andes ridge." },
+  19: { gateway: "gable", forecourt: "stone", stone: "#b2ad9b", trim: "#725b49", accent: "#b85f52", note: "Timber-trimmed gables and solid stone paving extend the pine setting." },
+  20: { gateway: "canopy", forecourt: "quay", stone: "#ddd8bd", trim: "#70948e", accent: "#d2b352", note: "Light shade structures and waterfront approach details echo the harbour sails." },
+  21: { gateway: "lattice", forecourt: "checker", stone: "#c58e70", trim: "#9b614e", accent: "#d6b778", note: "Warm lattice entry screens and tiled courts complement the red kasbah." },
+  22: { gateway: "timber", forecourt: "rays", stone: "#bba27b", trim: "#557155", accent: "#c2a854", note: "Timber entries and a warm radial court sit within the acacia and jungle setting." },
+  23: { gateway: "gable", forecourt: "stone", stone: "#a47765", trim: "#d1c4a6", accent: "#4d5d59", note: "Brick-toned gabled entrances and dark metal accents suit the old ground." },
+  24: { gateway: "pylon", forecourt: "steps", stone: "#d4bf92", trim: "#a68964", accent: "#687e83", note: "Broad pale entrance pylons and stepped paving echo the monumental desert setting." },
+  25: { gateway: "terrace", forecourt: "weave", stone: "#b7b197", trim: "#586f59", accent: "#c6a84f", note: "Layered entry terraces and woven geometric paving beneath Table Mountain." },
+  26: { gateway: "terrace", forecourt: "stone", stone: "#c7a47d", trim: "#906d51", accent: "#d39356", note: "Low stepped entries and warm stone courts extend the adobe village ground." },
+  27: { gateway: "lattice", forecourt: "stone", stone: "#e0ddc6", trim: "#7d9383", accent: "#c9b580", note: "Pale screened entrances and stone paving echo the white stepped Algiers casbah." },
+  28: { gateway: "timber", forecourt: "rays", stone: "#c3b492", trim: "#98554c", accent: "#d6b15f", note: "Layered timber gate beams and a warm radial court extend the garden composition." },
+  29: { gateway: "lattice", forecourt: "garden", stone: "#e1d5b8", trim: "#be956d", accent: "#64826d", note: "Pale lattice entrances and planted geometric courts complement the domed landmark." },
+  30: { gateway: "canopy", forecourt: "stone", stone: "#cabd9f", trim: "#648076", accent: "#e1d1a4", note: "Shaded pale stone approaches and restrained trim frame the modern desert ground." },
+  31: { gateway: "canopy", forecourt: "checker", stone: "#e3d4b8", trim: "#875963", accent: "#c9b48e", note: "Low shaded entrances and maroon-edged paving extend the tent canopy." },
+  32: { gateway: "lattice", forecourt: "weave", stone: "#c9b598", trim: "#63848a", accent: "#b38461", note: "Cool-toned lattice details and woven paving complement the dusk bazaar." },
+  33: { gateway: "arcade", forecourt: "quay", stone: "#d5c4a7", trim: "#886e5c", accent: "#b77365", note: "Warm arcaded entrances and a waterfront approach extend the Bosphorus setting." },
+  34: { gateway: "pylon", forecourt: "stone", stone: "#e2dfc8", trim: "#7b9ca6", accent: "#b1b697", note: "Pale column-like entry piers and stone courts echo the classical landmark." },
+  35: { gateway: "gable", forecourt: "garden", stone: "#babdae", trim: "#7a6653", accent: "#b96058", note: "Timber gables and compact planted courts fit the alpine setting." },
+  36: { gateway: "gable", forecourt: "steps", stone: "#b89078", trim: "#d8d1b8", accent: "#7d6856", note: "Masonry gables and stepped entries complement the Wawel castle silhouette." },
+  37: { gateway: "timber", forecourt: "stone", stone: "#b8bba5", trim: "#97745d", accent: "#c4ad59", note: "Simple timber entries and pale paving reinforce the long-dusk woodland ground." },
+  38: { gateway: "gable", forecourt: "quay", stone: "#aeb7ad", trim: "#7b6654", accent: "#aa6256", note: "Timber gables and a quay approach echo the longhouses beside the fjord." },
+  39: { gateway: "pylon", forecourt: "stone", stone: "#8c9894", trim: "#677c8d", accent: "#c3cbbf", note: "Dark stone entry piers and pale paving edges sit beneath the aurora." },
+  40: { gateway: "arcade", forecourt: "garden", stone: "#aaa991", trim: "#657e68", accent: "#d2bd8a", note: "Muted stone arcades and green planted courts complement the coastal cliffs." },
+  41: { gateway: "timber", forecourt: "quay", stone: "#b9bfb0", trim: "#5d7163", accent: "#d4d4ba", note: "Timber entrances and restrained waterfront paving leave the Milford peaks dominant." },
+  42: { gateway: "terrace", forecourt: "rays", stone: "#bdad8d", trim: "#8e6c5c", accent: "#bd7968", note: "Low stone terraces and radial paving complement the warm volcanic island setting." },
+  43: { gateway: "terrace", forecourt: "steps", stone: "#aaa388", trim: "#7a8067", accent: "#c49d70", note: "Layered stone entrance terraces and stepped paving echo the mountain settlement." },
+  44: { gateway: "canopy", forecourt: "garden", stone: "#cdbd8d", trim: "#60744d", accent: "#d6b54b", note: "Open shade entrances and planted courts support the palm-lined harbour." },
+  45: { gateway: "terrace", forecourt: "checker", stone: "#b3aa8d", trim: "#7b8069", accent: "#cbb05b", note: "Stepped masonry entries and patterned paving sit beneath the volcano." },
+  46: { gateway: "timber", forecourt: "steps", stone: "#c7b995", trim: "#925f49", accent: "#d3b365", note: "Layered timber entrances and stepped courts complement the temple roof silhouettes." },
+  47: { gateway: "terrace", forecourt: "garden", stone: "#a5aa91", trim: "#6d7561", accent: "#c5b188", note: "Stone terrace entries and planted courts echo the stepped temple composition." },
+};

@@ -1,0 +1,12 @@
+*
+!deploy/runtime/**
+!deploy/rehearsal/extract-cli.py
+!deploy/single/**
+!server/**
+!client/**
+server/target
+server/rollout-enabled/target
+client/node_modules
+client/.next
+client/out
+client/.env*

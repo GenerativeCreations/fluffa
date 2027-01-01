@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "platform": "linux/amd64",
+  "cargo_target": "x86_64-unknown-linux-gnu",
+  "rust": "1.99.1",
+  "builder_image": "rust:1.99.1-bookworm@sha256:8bf7188ae46ad73b801c8d405eedc13ce63a7852b562885743a56890723549a8",
+  "runtime_image": "debian:bookworm-slim@sha256:f3034a6ec3c1205360777c4aae76234998866ad18806ae62b63a3f84ccad782b",
+  "debian_snapshot": "20261001T000000Z",
+  "metadata_checked_on": "2026-10-04",
+  "sources": [
+    "https://registry-1.docker.io/v2/library/rust/manifests/1.99.1-bookworm",
+    "https://registry-1.docker.io/v2/library/debian/manifests/bookworm-slim",
+    "https://snapshot.debian.org/archive/debian/20261001T000000Z/dists/bookworm/Release",
+    "https://snapshot.debian.org/archive/debian-security/20261001T000000Z/dists/bookworm-security/Release",
+    "https://openssl-library.org/source/",
+    "https://api.github.com/repos/openssl/openssl/releases/tags/openssl-3.5.10",
+    "https://openssl-library.org/news/secadv/20260929.txt"
+  ],
+  "linux_image_built": false,
+  "security_clearance": false,
+  "boot": {
+    "python_minimum": "3.11",
+    "stdlib_modules": ["fcntl", "tomllib"],
+    "python_package_source": "same pinned Debian snapshot as final runtime OS packages",
+    "kernel_lock": "flock on dedicated volume directory inode, held through runtime exec",
+    "pg_policy": "fixed argv omits pg-port; actual TOML parser rejects PG/PostgreSQL key components",
+    "exact_package_advisory_review_required_before_install": true,
+    "final_image_package_inventory_verified": false
+  },
+  "openssl": {
+    "version": "3.5.10",
+    "url": "https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz",
+    "size": 53337293,
+    "sha256": "809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03",
+    "signature": {
+      "url": "https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz.asc",
+      "size": 931,
+      "sha256": "4e5d2a47208b18db1859b1c612bdb09b57a53c2941b643ace215081a0582798d"
+    },
+    "signing_key": {
+      "url": "https://openssl-library.org/source/pubkeys.asc",
+      "size": 45049,
+      "sha256": "56e106cd1c44bdb117aec24795f6dfbecaa9bfa0a2901b85331f0059aad16d53",
+      "fingerprint": "B146647E45A7B33947AB226B2A2C87D161692D40"
+    },
+    "checksum_url": "https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz.sha256",
+    "metadata_checked_on": "2026-12-23",
+    "verification": "Separately published checksum agrees; archive bytes downloaded and hash verified. The detached signature verified with gpgv against the pinned certificate and canonical fingerprint on a Linux host; the image recipe verifies it again."
+  },
+  "runtime_profile": {
+    "name": "fluffa-wasm-only",
+    "cargo_flags": [
+      "--no-default-features",
+      "--features",
+      "fluffa-wasm-only"
+    ],
+    "forbidden_packages": [
+      "v8",
+      "deno_core_icudata"
+    ],
+    "reason": "Fluffa uses Rust/WASM modules; selected profile excludes native V8/ICU rather than shipping known unpatched JS vendor code. Upstream default JS support is preserved outside this profile."
+  },
+  "builder_oci_metadata": {
+    "checked_on": "2026-10-24",
+    "scope": "Official OCI metadata bytes only; no layers/image execution/OS package inventory or advisory clearance",
+    "index": {
+      "sha256": "48b7f435b8fc6378ce43b44f15e3a47fd8919b2825f835c39bd4bd3da50af5b8",
+      "bytes": 6481
+    },
+    "linux_amd64_manifest": {
+      "sha256": "8bf7188ae46ad73b801c8d405eedc13ce63a7852b562885743a56890723549a8",
+      "bytes": 1940
+    },
+    "config": {
+      "sha256": "43ce00873b48d40b6e2a8eefc44cc39f04fbf1deba66e592890d243eb751dbde",
+      "bytes": 4547,
+      "body_verified": true
+    },
+    "config_env_rust_version": "1.99.1",
+    "rustc_required": {
+      "release": "1.99.1",
+      "commit": "58cf8f9c35b355199727627d07ae34a4e2846d67",
+      "host": "x86_64-unknown-linux-gnu"
+    },
+    "cargo_required_commit_prefix": "5f94df478",
+    "cargo_cli_release": "Not asserted from distribution metadata; verify selected commit rather than invent CLI version",
+    "oci_source_revision": "de3b3171ec576fd91eb8e28d3d37fa117b135fcb",
+    "oci_base_name": "buildpack-deps:bookworm",
+    "oci_base_digest": "sha256:0ac99c7dcee4d051ea036dd4dc6db33cef4c5d2088c0bed4001d81e3d6cf53bd",
+    "declared_compressed_layer_bytes": 570437628,
+    "layers_acquired": 0,
+    "first_receipt_sha256": "ced3a71bf2ab3a9d03bb2836260987c3b6426607c4a5200bbd3aebe2e583ba74",
+    "first_receipt_limitation": "Optional config redirect failed; index and selected platform response digests/sizes verified. Original false receipt is retained.",
+    "config_followup_receipt_sha256": "a808a13761aba2c69604baf5d23ae83a748bb412ee9b76eed030c6f509c7194c",
+    "config_followup_passed": true,
+    "other_input_metadata_dates": "Top-level2026-10-04 date and retained runtime/Debian snapshot/OpenSSL metadata remain historical; only builder OCI chain was refreshed.",
+    "exact_build_and_runtime_os_advisory_review_pending": true
+  }
+}
